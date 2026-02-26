@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="id" class="scroll-smooth">
 
 <head>
@@ -527,7 +527,7 @@
             }).catch(err => console.error("Bidang Load Error: ", err));
 
             // Buka Modal Register jika ada error validasi
-            @if($errors - > any())
+            @if($errors->any())
             openModal('register');
             @endif
         });
@@ -546,7 +546,7 @@
         });
         @endif
 
-        @if($errors - > any())
+        @if($errors->any())
         Swal.fire({
             icon: 'error',
             title: 'Gagal...',
