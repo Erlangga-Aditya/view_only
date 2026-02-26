@@ -6,7 +6,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Portal UMKM Kab. Kediri</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
@@ -15,12 +17,12 @@
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Poppins', 'sans-serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
                     },
                     colors: {
-                        brand: '#26A76C',
-                        primary: '#0B9556',
-                        accent: '#FDC040'
+                        brand: '#15803D',
+                        primary: '#15803D',
+                        accent: '#FFBF47'
                     },
                     borderRadius: {
                         '4xl': '2rem',
@@ -72,13 +74,11 @@
     <nav class="fixed top-0 left-0 w-full bg-white shadow-md z-40">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-20">
-                <!-- Logo -->
-                <div class="shrink-0 flex items-center cursor-pointer">
-                    <div
-                        class="w-10 h-10 bg-primary rounded-full flex items-center justify-center text-white font-bold text-xl shadow-lg mr-3">
-                        K</div>
-                    <span class="font-bold text-xl text-primary tracking-wide">UMKM<span
-                            class="text-accent">Kediri</span></span>
+                <!-- Logo (3 Logos Style) -->
+                <div class="shrink-0 flex items-center gap-3">
+                    <img src="{{ asset('images/logo-kabupaten.png') }}" class="h-10 object-contain" alt="Logo Kab">
+                    <img src="{{ asset('images/logo-kediri-berbudaya.png') }}" class="h-8 object-contain hidden sm:block" alt="Logo Kediri">
+                    <img src="{{ asset('images/logo-kementerian-umkm.png') }}" class="h-8 object-contain hidden sm:block" alt="Logo UMKM">
                 </div>
 
                 <!-- Desktop Menu -->
@@ -91,11 +91,11 @@
 
                 <!-- Desktop Action Buttons -->
                 <div class="hidden md:flex items-center">
-                    <div class="bg-brand rounded-full p-1.5 flex items-center shadow-sm">
+                    <div class="bg-gray-100/50 rounded-full p-1.5 flex items-center shadow-inner border border-gray-100">
                         <button onclick="openModal('login')"
-                            class="text-white px-6 py-2 font-medium rounded-full hover:bg-white/20 transition">Masuk</button>
+                            class="text-gray-600 px-6 py-2 font-bold rounded-full hover:bg-white hover:text-gray-900 hover:shadow-sm active:scale-95 transition-all duration-200">Masuk</button>
                         <button onclick="openModal('register')"
-                            class="bg-white text-primary px-6 py-2 font-semibold rounded-full shadow-md hover:shadow-lg transition">Daftar</button>
+                            class="bg-primary text-white px-6 py-2 font-extrabold rounded-full shadow-md hover:shadow-xl hover:brightness-110 hover:-translate-y-0.5 active:scale-95 transition-all duration-200 ml-1">Daftar</button>
                     </div>
                 </div>
 
@@ -122,9 +122,9 @@
 
                 <div class="flex flex-col gap-3 pt-4 border-t border-gray-100 mt-2">
                     <button onclick="toggleMobileMenu(); openModal('login');"
-                        class="w-full text-primary border-2 border-primary bg-white px-6 py-2.5 font-semibold rounded-xl hover:bg-green-50 transition">Masuk</button>
+                        class="w-full text-primary border-2 border-primary bg-white px-6 py-3 font-bold rounded-xl hover:bg-green-50 active:scale-[0.98] transition-all duration-200">Masuk</button>
                     <button onclick="toggleMobileMenu(); openModal('register');"
-                        class="w-full bg-primary text-white px-6 py-2.5 font-semibold rounded-xl shadow-md hover:bg-green-700 transition">Daftar
+                        class="w-full bg-primary text-white px-6 py-3 font-bold rounded-xl shadow-md hover:bg-green-700 hover:shadow-lg active:scale-[0.98] transition-all duration-200">Daftar
                         Akun Baru</button>
                 </div>
             </div>
@@ -527,36 +527,36 @@
             }).catch(err => console.error("Bidang Load Error: ", err));
 
             // Buka Modal Register jika ada error validasi
-            @if ($errors->any())
-                openModal('register');
+            @if($errors - > any())
+            openModal('register');
             @endif
         });
 
         // --- ALERTS ---
-        @if (session('success'))
-            Swal.fire({
-                icon: 'success',
-                title: 'Berhasil!',
-                text: "{{ session('success') }}",
-                showConfirmButton: false,
-                timer: 3000,
-                customClass: {
-                    popup: 'rounded-3xl'
-                }
-            });
+        @if(session('success'))
+        Swal.fire({
+            icon: 'success',
+            title: 'Berhasil!',
+            text: "{{ session('success') }}",
+            showConfirmButton: false,
+            timer: 3000,
+            customClass: {
+                popup: 'rounded-3xl'
+            }
+        });
         @endif
 
-        @if ($errors->any())
-            Swal.fire({
-                icon: 'error',
-                title: 'Gagal...',
-                text: "{{ $errors->first() }}",
-                confirmButtonColor: '#0B9556',
-                customClass: {
-                    popup: 'rounded-3xl',
-                    confirmButton: 'rounded-xl'
-                }
-            });
+        @if($errors - > any())
+        Swal.fire({
+            icon: 'error',
+            title: 'Gagal...',
+            text: "{{ $errors->first() }}",
+            confirmButtonColor: '#0B9556',
+            customClass: {
+                popup: 'rounded-3xl',
+                confirmButton: 'rounded-xl'
+            }
+        });
         @endif
     </script>
 </body>

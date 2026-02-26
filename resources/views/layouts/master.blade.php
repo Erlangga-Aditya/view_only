@@ -9,11 +9,12 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
-        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
     <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <script src="https://kit.fontawesome.com/your-code.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
     <script>
@@ -21,15 +22,14 @@
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Poppins', 'sans-serif']
+                        sans: ['Plus Jakarta Sans', 'sans-serif']
                     },
                     colors: {
-                        primary: '#0193DE',
-                        secondary: '#98DBFE',
+                        'kediri-green': '#15803D',
+                        'kediri-yellow': '#FDCF05',
+                        primary: '#15803D',
+                        secondary: '#DCFCE7',
                         background: '#F8FAFC',
-                        textgray: '#B5B5B5',
-                        modalbg: '#F3F6F9',
-                        darkcard: '#1B2433'
                     }
                 }
             }
@@ -38,7 +38,7 @@
     @stack('styles')
     <style>
         .custom-scrollbar::-webkit-scrollbar {
-            width: 6px;
+            width: 5px;
         }
 
         .custom-scrollbar::-webkit-scrollbar-track {
@@ -46,233 +46,199 @@
         }
 
         .custom-scrollbar::-webkit-scrollbar-thumb {
-            background-color: #cbd5e1;
+            background-color: rgba(255, 255, 255, 0.1);
             border-radius: 20px;
         }
 
         .custom-scrollbar:hover::-webkit-scrollbar-thumb {
-            background-color: #94a3b8;
+            background-color: rgba(255, 255, 255, 0.2);
         }
     </style>
 </head>
 
-<body class="bg-background font-sans text-gray-800 antialiased h-screen flex overflow-hidden relative">
+<body class="bg-gray-50 font-sans text-gray-800 antialiased h-screen flex overflow-hidden relative"
+    x-data="{ 
+          sidebarOpen: false, 
+          isMobile: window.innerWidth < 1024,
+          isCollapsed: false,
+          openDropdown: null,
+          init() {
+              this.isMobile = window.innerWidth < 1024;
+              this.sidebarOpen = window.innerWidth >= 1024;
+              
+              window.addEventListener('resize', () => {
+                  let wasMobile = this.isMobile;
+                  this.isMobile = window.innerWidth < 1024;
+                  if (this.isMobile && !wasMobile) {
+                      this.sidebarOpen = false;
+                  } else if (!this.isMobile && wasMobile) {
+                      this.sidebarOpen = true;
+                  }
+              });
+          },
+          toggleDropdown(key) {
+              this.openDropdown = this.openDropdown === key ? null : key;
+          }
+      }"
+    x-init="init()">
 
-    <div id="sidebar-overlay"
-        class="fixed inset-0 bg-gray-900/50 backdrop-blur-sm z-20 hidden transition-opacity duration-300 opacity-0 md:hidden">
+    <!-- Sidebar Backdrop -->
+    <div x-show="isMobile && sidebarOpen" @click="sidebarOpen = false"
+        x-transition:enter="transition-opacity ease-linear duration-300"
+        x-transition:enter-start="opacity-0"
+        x-transition:enter-end="opacity-100"
+        x-transition:leave="transition-opacity ease-linear duration-300"
+        x-transition:leave-start="opacity-100"
+        x-transition:leave-end="opacity-0"
+        class="fixed inset-0 bg-black/40 z-40 lg:hidden">
     </div>
 
-    <aside id="sidebar"
-        class="fixed md:static inset-y-0 left-0 w-64 bg-primary text-white flex flex-col h-full shadow-xl z-30 transform -translate-x-full md:translate-x-0 transition-transform duration-300 flex-shrink-0">
-        <div class="p-5 flex items-center justify-between">
-            <div class="bg-white rounded-xl p-3 flex items-center gap-3 shadow-sm w-full">
-                <div class="bg-primary text-white p-2 rounded-lg flex items-center justify-center">
-                    <i data-lucide="building-2" class="w-6 h-6"></i>
+    <!-- Sidebar -->
+    <aside
+        :class="{
+            '-translate-x-full': isMobile && !sidebarOpen,
+            'translate-x-0': isMobile && sidebarOpen,
+            'w-72': !isCollapsed,
+            'w-20': isCollapsed && !isMobile
+        }"
+        class="fixed lg:relative inset-y-0 left-0 z-50 flex flex-col bg-kediri-green text-white transition-all duration-300 shadow-xl lg:translate-x-0 border-r border-white/10 shrink-0">
+
+        <!-- Logo Area -->
+        <div class="h-20 flex items-center justify-center bg-white border-b border-gray-100 overflow-hidden px-4 shrink-0">
+            <!-- Full Mode (3 Logos Sejajar) -->
+            <div x-show="!isCollapsed"
+                class="flex items-center gap-3 whitespace-nowrap transition-opacity duration-300"
+                x-transition:enter="transition-opacity ease-in duration-200">
+                <div class="flex items-center shrink-0">
+                    <img src="{{ asset('images/logo-kabupaten.png') }}" class="h-9 object-contain" alt="Logo Kab">
                 </div>
-                <span class="text-primary font-bold text-lg leading-tight">UMKM<br>Hub</span>
+                <div class="flex items-center shrink-0">
+                    <img src="{{ asset('images/logo-kediri-berbudaya.png') }}" class="h-7 object-contain" alt="Logo Kediri">
+                </div>
+                <div class="flex items-center shrink-0">
+                    <img src="{{ asset('images/logo-kementerian-umkm.png') }}" class="h-7 object-contain" alt="Logo UMKM">
+                </div>
             </div>
-            <button id="close-sidebar" class="md:hidden text-white/80 hover:text-white p-2 ml-2">
-                <i data-lucide="x" class="w-6 h-6"></i>
-            </button>
+            <!-- Mini Mode (Logo Tunggal Center) -->
+            <div x-show="isCollapsed"
+                class="flex items-center justify-center shrink-0 transition-opacity duration-300"
+                x-transition:enter="transition-opacity ease-in duration-200">
+                <img src="{{ asset('images/logo-kabupaten.png') }}" class="h-10 object-contain" alt="Logo Kab">
+            </div>
         </div>
 
-        <nav class="flex-1 overflow-y-auto mt-2 custom-scrollbar pb-6 px-3">
-            <ul class="space-y-1">
-                <li>
-                    <a href="{{ route('user.dashboard') }}"
-                        class="flex items-center gap-3 px-4 py-3 {{ request()->routeIs('user.dashboard') ? 'bg-white/10 text-white font-medium' : 'text-blue-100 hover:bg-white/10 hover:text-white transition-colors' }} rounded-lg">
-                        <i data-lucide="store" class="w-5 h-5"></i>
-                        <span>Usaha</span>
-                    </a>
-                </li>
-                <li>
-                    <a href="#"
-                        class="flex items-center gap-3 px-4 py-3 rounded-lg text-blue-100 hover:bg-white/10 hover:text-white transition-colors">
-                        <i data-lucide="pie-chart" class="w-5 h-5"></i>
-                        <span>Analitik Gabungan</span>
-                    </a>
-                </li>
-            </ul>
-
-            <div class="mt-8 mb-2 px-4">
-                <p class="text-blue-200 text-xs font-semibold uppercase tracking-wider">Kelola UMKM</p>
+        <!-- Navigation -->
+        <nav class="flex-1 px-3 py-6 space-y-1 overflow-y-auto custom-scrollbar flex flex-col h-full">
+            <!-- Usaha -->
+            <div class="relative group">
+                @if (request()->routeIs('user.dashboard'))
+                <div class="absolute left-[-12px] top-1/2 -translate-y-1/2 h-8 w-1 bg-white rounded-r-full"></div>
+                @endif
+                <a href="{{ route('user.dashboard') }}"
+                    class="flex items-center h-11 px-4 rounded-lg transition-all {{ request()->routeIs('user.dashboard') ? 'bg-white/20 text-white shadow-sm font-semibold' : 'text-white/80 hover:bg-white/10 hover:text-white' }}"
+                    :class="isCollapsed ? 'justify-center' : 'gap-3'">
+                    <i class="fas fa-store w-5 h-5 flex items-center justify-center"></i>
+                    <span x-show="!isCollapsed" class="whitespace-nowrap">Usaha</span>
+                </a>
             </div>
-            <ul class="space-y-1">
-                <li>
-                    <a href="{{ route('user.katalog') }}"
-                        class="flex items-center gap-3 px-4 py-3 {{ request()->routeIs('user.katalog') ? 'bg-white/10 text-white font-medium' : 'text-blue-100 hover:bg-white/10 hover:text-white transition-colors' }} rounded-lg">
-                        <i data-lucide="book-open" class="w-5 h-5"></i>
-                        <span>Katalog</span>
-                    </a>
-                </li>
-                <li>
-                    <a href="#"
-                        class="flex items-center gap-3 px-4 py-3 rounded-lg text-blue-100 hover:bg-white/10 hover:text-white transition-colors">
-                        <i data-lucide="graduation-cap" class="w-5 h-5"></i>
-                        <span>Pelatihan</span>
-                    </a>
-                </li>
-            </ul>
+
+            <!-- Katalog -->
+            <div class="relative group mt-1">
+                @if (request()->routeIs('user.katalog'))
+                <div class="absolute left-[-12px] top-1/2 -translate-y-1/2 h-8 w-1 bg-white rounded-r-full"></div>
+                @endif
+                <a href="{{ route('user.katalog') }}"
+                    class="flex items-center h-11 px-4 rounded-lg transition-all {{ request()->routeIs('user.katalog') ? 'bg-white/20 text-white shadow-sm font-semibold' : 'text-white/80 hover:bg-white/10 hover:text-white' }}"
+                    :class="isCollapsed ? 'justify-center' : 'gap-3'">
+                    <i class="fas fa-shopping-bag w-5 h-5 flex items-center justify-center"></i>
+                    <span x-show="!isCollapsed" class="whitespace-nowrap">Katalog</span>
+                </a>
+            </div>
+
+            <!-- Pelatihan -->
+            <div class="relative group mt-1">
+                <a href="#"
+                    class="flex items-center h-11 px-4 rounded-lg transition-all text-white/80 hover:bg-white/10 hover:text-white"
+                    :class="isCollapsed ? 'justify-center' : 'gap-3'">
+                    <i class="fas fa-graduation-cap w-5 h-5 flex items-center justify-center"></i>
+                    <span x-show="!isCollapsed" class="whitespace-nowrap">Pelatihan</span>
+                </a>
+            </div>
+
+            <div class="flex-grow"></div>
+
+            <!-- Logout -->
+            <form action="{{ url('/logout') }}" method="POST" class="border-t border-white/10 pt-4">
+                @csrf
+                <button class="w-full flex items-center h-11 px-4 rounded-lg transition-all text-white/80 hover:bg-white/20 hover:text-white"
+                    :class="isCollapsed ? 'justify-center' : 'gap-3'">
+                    <i class="fas fa-sign-out-alt w-5 h-5 flex items-center justify-center"></i>
+                    <span x-show="!isCollapsed" class="font-medium">Logout</span>
+                </button>
+            </form>
         </nav>
     </aside>
 
     <main class="flex-1 flex flex-col h-full overflow-hidden w-full">
-        <header
-            class="h-20 bg-white border-b border-gray-100 shadow-sm flex items-center justify-between px-4 sm:px-8 flex-shrink-0 z-10">
-            <div class="flex items-center gap-4">
-                <button id="mobile-menu-btn"
-                    class="md:hidden p-2 -ml-2 text-gray-500 hover:bg-gray-100 rounded-lg transition-colors">
-                    <i data-lucide="menu" class="w-6 h-6"></i>
+        <!-- Exact Kedip Styles Header -->
+        <header class="h-20 bg-white border-b border-gray-100 shadow-sm flex items-center justify-between px-4 md:px-8 shrink-0 z-30">
+            <div class="flex items-center gap-4 w-full">
+                <button @click="isMobile ? sidebarOpen = !sidebarOpen : isCollapsed = !isCollapsed"
+                    class="p-2.5 rounded-xl text-gray-500 hover:bg-gray-50 hover:text-kediri-green transition-all">
+                    <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7" />
+                    </svg>
                 </button>
-                <h1 class="text-lg sm:text-xl font-bold text-gray-800">@yield('header_title')</h1>
+
+                @if (request()->routeIs('user.dashboard'))
+                <div class="hidden md:flex relative w-full max-w-md ml-2">
+                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                        <i class="fas fa-search text-gray-400 text-sm"></i>
+                    </div>
+                    <input type="text" class="block w-full pl-10 pr-3 py-2.5 border border-gray-100 rounded-full bg-gray-50/50 focus:outline-none focus:ring-1 focus:ring-kediri-green transition sm:text-sm" placeholder="Pencarian">
+                </div>
+                @else
+                <h1 class="text-xl font-bold text-gray-800 ml-4">@yield('header_title')</h1>
+                @endif
             </div>
 
-            <div class="flex items-center gap-3 sm:gap-5">
-                <button class="relative p-2 text-gray-500 hover:bg-gray-100 rounded-full transition-colors">
-                    <i data-lucide="bell" class="w-5 h-5 sm:w-6 sm:h-6"></i>
-                    <span
-                        class="absolute top-1.5 right-1.5 w-2 sm:w-2.5 h-2 sm:h-2.5 bg-red-500 rounded-full border-2 border-white"></span>
+            <!-- Notif & Profile Capsule -->
+            <div class="flex items-center bg-white rounded-full px-2 py-1.5 shadow-[0_4px_12px_rgba(0,0,0,0.05)] border border-gray-50 gap-2 shrink-0 ml-4">
+                <button class="w-10 h-10 rounded-full flex items-center justify-center text-gray-400 hover:bg-gray-50 hover:text-kediri-green transition relative">
+                    <i class="fas fa-bell"></i>
+                    <span class="absolute top-2.5 right-2.5 block h-2 w-2 rounded-full bg-red-500 ring-1 ring-white"></span>
                 </button>
 
-                <div class="relative">
-                    <button id="profile-btn"
-                        class="flex items-center gap-2 p-1 pl-2 pr-2 sm:pr-3 hover:bg-gray-50 rounded-full border border-gray-200 transition-colors focus:outline-none focus:ring-2 focus:ring-primary/20">
-                        <div
-                            class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-primary text-white flex items-center justify-center font-bold text-xs sm:text-sm">
-                            A</div>
-                        <i data-lucide="chevron-down" class="w-4 h-4 text-gray-500 hidden sm:block"></i>
+                <div x-data="{ open: false }" class="relative">
+                    <button @click="open = !open" class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-gray-500 hover:bg-gray-200 transition overflow-hidden">
+                        <i class="fas fa-user-circle text-xl"></i>
                     </button>
-
-                    <div id="profile-dropdown"
-                        class="hidden absolute right-0 top-full mt-3 w-[calc(100vw-2rem)] sm:w-72 max-w-[288px] bg-white rounded-[24px] shadow-[0_10px_40px_rgba(0,0,0,0.08)] border border-gray-100 z-50 transform opacity-0 transition-all duration-200 origin-top-right scale-95 p-5 pb-6">
-                        <div
-                            class="absolute -top-2.5 right-6 w-5 h-5 bg-white rotate-45 border-t border-l border-gray-100 rounded-tl-sm z-0">
+                    <div x-show="open" @click.away="open = false"
+                        x-transition:enter="transition duration-100 ease-out"
+                        x-transition:enter-start="opacity-0 scale-95"
+                        x-transition:enter-end="opacity-100 scale-100"
+                        class="absolute right-0 mt-3 w-56 bg-white rounded-2xl shadow-xl border border-gray-100 py-2 z-50">
+                        <div class="px-5 py-3 border-b border-gray-50">
+                            <p class="font-bold text-gray-800">User UMKM</p>
+                            <p class="text-xs text-gray-400">user@kediri.go.id</p>
                         </div>
-                        <div class="relative z-10 bg-white">
-                            <div class="mb-4">
-                                <p class="font-bold text-gray-800 text-base">User UMKM</p>
-                                <p class="text-gray-500 text-sm">User@kediri.go.id</p>
-                            </div>
-                            <hr class="border-gray-100 mb-4">
-                            <a href="{{ url('/user/profile') }}"
-                                class="flex items-center gap-3 text-gray-700 hover:text-primary mb-5 transition-colors group">
-                                <i data-lucide="circle-user" class="w-6 h-6 text-gray-600 group-hover:text-primary"></i>
-                                <span class="text-sm font-medium">Lihat Profile</span>
-                            </a>
-                            <div class="mb-5">
-                                <p class="font-bold text-textgray text-xs mb-3">Usaha Saya</p>
-                                <div id="dropdown-usaha-list"
-                                    class="max-h-40 overflow-y-auto custom-scrollbar pr-2 mb-3 space-y-2">
-                                    <div class="flex justify-center py-2"><i data-lucide="loader"
-                                            class="w-5 h-5 animate-spin text-gray-400"></i></div>
-                                </div>
-                                <a href="{{ route('user.usaha') }}"
-                                    class="flex items-center justify-between group cursor-pointer block pt-3 border-t border-gray-50">
-                                    <p
-                                        class="font-bold text-textgray text-sm group-hover:text-primary transition-colors">
-                                        Tambahkan Usaha Baru</p>
-                                    <button
-                                        class="w-8 h-8 rounded-lg bg-secondary text-primary flex items-center justify-center hover:bg-primary hover:text-white transition-colors flex-shrink-0 pointer-events-none">
-                                        <i data-lucide="plus" class="w-5 h-5"></i>
-                                    </button>
-                                </a>
-                            </div>
-                            <hr class="border-gray-100 mb-4">
-                            <form action="{{ url('/logout') }}" method="POST">
-                                @csrf
-                                <button
-                                    class="flex items-center gap-3 w-full text-gray-700 hover:text-red-600 transition-colors group">
-                                    <i data-lucide="log-out" class="w-6 h-6 text-gray-600 group-hover:text-red-600"></i>
-                                    <span class="text-sm font-medium">Logout</span>
-                                </button>
-                            </form>
-                        </div>
+                        <a href="{{ url('/user/profile') }}" class="block px-5 py-2.5 text-sm text-gray-600 hover:bg-gray-50 hover:text-kediri-green transition">Profile Kamu</a>
+                        <form action="{{ url('/logout') }}" method="POST">
+                            @csrf
+                            <button class="block w-full text-left px-5 py-2.5 text-sm text-red-500 hover:bg-red-50 transition">Keluar Halaman</button>
+                        </form>
                     </div>
                 </div>
             </div>
         </header>
 
-        <div class="flex-1 overflow-y-auto p-4 sm:p-8 custom-scrollbar">
+        <!-- Main Content Area -->
+        <div class="flex-1 overflow-y-auto p-4 md:p-8 custom-scrollbar bg-[#FDFDFD]">
             @yield('content')
         </div>
     </main>
 
     @yield('modals')
-
-    <script>
-        lucide.createIcons();
-        const baseUrl = "{{ env('API_STORAGE', 'http://127.0.0.1:8000/storage/') }}";
-
-        const sidebar = document.getElementById('sidebar');
-        const sidebarOverlay = document.getElementById('sidebar-overlay');
-
-        function toggleSidebar(state) {
-            if (state) {
-                sidebar.classList.remove('-translate-x-full');
-                sidebarOverlay.classList.remove('hidden');
-                setTimeout(() => sidebarOverlay.classList.remove('opacity-0', 'opacity-100'), 10);
-            } else {
-                sidebar.classList.add('-translate-x-full');
-                sidebarOverlay.classList.remove('opacity-100');
-                sidebarOverlay.classList.add('opacity-0');
-                setTimeout(() => sidebarOverlay.classList.add('hidden'), 300);
-            }
-        }
-        document.getElementById('mobile-menu-btn').addEventListener('click', () => toggleSidebar(true));
-        document.getElementById('close-sidebar').addEventListener('click', () => toggleSidebar(false));
-        sidebarOverlay.addEventListener('click', () => toggleSidebar(false));
-
-        const profileBtn = document.getElementById('profile-btn');
-        const dropdown = document.getElementById('profile-dropdown');
-        let isDropdownOpen = false;
-        let isDropdownLoaded = false;
-
-        function toggleDropdown(state) {
-            isDropdownOpen = state !== undefined ? state : !isDropdownOpen;
-            if (isDropdownOpen) {
-                dropdown.classList.remove('hidden');
-                setTimeout(() => {
-                    dropdown.classList.remove('opacity-0', 'scale-95');
-                    dropdown.classList.add('opacity-100', 'scale-100');
-                }, 10);
-                if (!isDropdownLoaded) loadDropdownUsaha();
-            } else {
-                dropdown.classList.remove('opacity-100', 'scale-100');
-                dropdown.classList.add('opacity-0', 'scale-95');
-                setTimeout(() => {
-                    dropdown.classList.add('hidden');
-                }, 200);
-            }
-        }
-        profileBtn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            toggleDropdown();
-        });
-        document.addEventListener('click', (e) => {
-            if (isDropdownOpen && !dropdown.contains(e.target) && e.target !== profileBtn) toggleDropdown(false);
-        });
-
-        function loadDropdownUsaha() {
-            const listContainer = document.getElementById('dropdown-usaha-list');
-            fetch('/user/my-umkm-list').then(r => r.json()).then(res => {
-                listContainer.innerHTML = '';
-                if (res.status === 'success' && res.data && res.data.length > 0) {
-                    res.data.forEach(usaha => {
-                        let fotoHtml = usaha.foto_nib ?
-                            `<img src="${baseUrl}${usaha.foto_nib}" class="w-full h-full object-cover rounded-lg">` :
-                            `<span class="text-[9px] text-gray-600 font-medium">Foto</span>`;
-                        let indicatorColor = usaha.status === 1 ? 'bg-[#22C55E]' : 'bg-[#FFC107]';
-                        listContainer.innerHTML +=
-                            `<a href="/katalog/${usaha.id}" class="flex items-center gap-3 cursor-pointer group hover:bg-gray-50 p-1.5 rounded-xl transition-colors"><div class="w-10 h-10 bg-[#D9D9D9] rounded-lg flex items-center justify-center flex-shrink-0 overflow-hidden border border-gray-100">${fotoHtml}</div><div class="flex-1 flex items-center justify-between gap-2 overflow-hidden"><div class="flex flex-col overflow-hidden"><p class="text-gray-800 text-sm font-semibold group-hover:text-primary transition-colors truncate">${usaha.nama_usaha}</p><p class="text-[10px] text-gray-400 truncate">${usaha.bidang ? usaha.bidang.nama_bidang : 'UMKM'}</p></div><div class="w-2.5 h-2.5 ${indicatorColor} rounded-full flex-shrink-0"></div></div></a>`;
-                    });
-                    isDropdownLoaded = true;
-                } else {
-                    listContainer.innerHTML =
-                        `<div class="text-center py-3"><p class="text-xs text-gray-500">${res.message || 'Belum ada usaha.'}</p></div>`;
-                }
-            });
-        }
-    </script>
     @stack('scripts')
 </body>
 
