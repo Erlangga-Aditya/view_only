@@ -70,6 +70,7 @@
 
         .custom-scrollbar::-webkit-scrollbar-thumb:hover {
             background: #94a3b8;
+            border-radius: 4px;
         }
 
         .carousel-item {
@@ -133,6 +134,14 @@
             z-index: 1;
         }
 
+        .auth-toggle-slider.masuk {
+            transform: translateX(0%);
+        }
+
+        .auth-toggle-slider.daftar {
+            transform: translateX(100%);
+        }
+
         .auth-toggle-btn {
             flex: 1;
             height: 100%;
@@ -151,6 +160,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
+            text-decoration: none !important;
         }
 
         .auth-toggle-btn.active {
@@ -163,140 +173,54 @@
         }
 
         #agenda-fullcalendar .fc {
-            --fc-border-color: transparent;
-            --fc-button-bg-color: transparent;
-            --fc-button-border-color: transparent;
-            --fc-button-hover-bg-color: transparent;
-            --fc-button-hover-border-color: transparent;
-            --fc-today-bg-color: transparent;
-            --fc-page-bg-color: transparent;
-            font-size: 0.82rem;
-            background: transparent;
-        }
-
-        #agenda-fullcalendar .fc-toolbar.fc-header-toolbar {
-            margin-bottom: 0.35rem;
-            display: grid;
-            grid-template-columns: 24px 1fr 24px;
-            align-items: center;
-            column-gap: 0.75rem;
-        }
-
-        #agenda-fullcalendar .fc-toolbar-chunk:first-child {
-            justify-self: start;
-        }
-
-        #agenda-fullcalendar .fc-toolbar-chunk:nth-child(2) {
-            justify-self: center;
-        }
-
-        #agenda-fullcalendar .fc-toolbar-chunk:last-child {
-            justify-self: end;
+            background: white;
+            padding: 10px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            font-size: 11px;
         }
 
         #agenda-fullcalendar .fc-toolbar-title {
-            font-size: 1.05rem;
+            font-size: 14px !important;
             font-weight: 700;
-            color: #1f2937;
-            letter-spacing: 0.01em;
+            color: #A4161A;
         }
 
         #agenda-fullcalendar .fc-button {
-            border-radius: 0 !important;
-            text-transform: none;
-            font-size: 0.7rem;
-            font-weight: 600;
-            padding: 0.1rem;
-            min-height: 1.65rem;
-            min-width: 1.65rem;
-            line-height: 1;
-            box-shadow: none !important;
-            color: #1f2937 !important;
+            background: #A4161A !important;
             border: none !important;
-            background: transparent !important;
+            padding: 4px 8px !important;
+            font-size: 10px !important;
+            text-transform: capitalize !important;
         }
 
-        #agenda-fullcalendar .fc-button .fc-icon {
-            font-size: 1.15rem;
-            color: #1f2937;
-        }
-
-        #agenda-fullcalendar .fc-button:hover,
-        #agenda-fullcalendar .fc-button:focus,
-        #agenda-fullcalendar .fc-button:active {
-            background: transparent !important;
+        #agenda-fullcalendar .fc-event {
+            background: #A4161A !important;
             border: none !important;
-            box-shadow: none !important;
+            padding: 2px 4px !important;
+            border-radius: 4px !important;
+            font-size: 9px !important;
         }
 
-        #agenda-fullcalendar .fc-col-header-cell-cushion {
-            font-size: 0.66rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            color: #6b7280;
-            padding: 0.26rem 0;
-        }
-
-        #agenda-fullcalendar .fc-scrollgrid,
-        #agenda-fullcalendar .fc-scrollgrid-section > * {
-            border: none !important;
-        }
-
-        #agenda-fullcalendar .fc-daygrid-day-frame {
-            min-height: 2.1rem;
-            padding: 0.02rem 0;
+        #agenda-fullcalendar .fc-col-header-cell {
+            background: #f8fafc;
+            padding: 8px 0 !important;
         }
 
         #agenda-fullcalendar .fc-daygrid-day-number {
-            font-size: 0.79rem;
-            font-weight: 500;
-            color: #4b5563;
-            padding: 0.16rem 0.32rem;
-            position: relative;
-            z-index: 1;
+            font-weight: 600;
+            color: #475569;
+            padding: 4px !important;
         }
 
-        #agenda-fullcalendar .fc-daygrid-day.fc-day-today .fc-daygrid-day-number {
-            background: transparent;
-            color: #4b5563;
-            border-radius: 999px;
-            width: auto;
-            height: auto;
-            display: inline;
-            align-items: initial;
-            justify-content: initial;
+        #agenda-fullcalendar .fc-day-today {
+            background: #fff1f2 !important;
         }
 
-        #agenda-fullcalendar .fc-daygrid-day-number.agenda-date-selected {
-            color: #ffffff;
-            width: 2rem;
-            height: 2rem;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 700;
-        }
-
-        #agenda-fullcalendar .fc-daygrid-day-number.agenda-date-selected::before {
-            content: "";
-            position: absolute;
-            width: 2rem;
-            height: 2rem;
-            border-radius: 999px;
-            background: #f97316;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            z-index: -1;
-        }
-
-        #agenda-fullcalendar .fc-h-event {
-            background-color: #B11217;
-            border-color: #B11217;
-            border-radius: 999px;
-            font-size: 0.68rem;
-            font-weight: 700;
-            padding: 1px 6px;
+        #agenda-fullcalendar .fc-scrollgrid {
+            border-radius: 12px !important;
+            overflow: hidden !important;
+            border: 1px solid #e2e8f0 !important;
         }
 
         #agenda-fullcalendar .fc-daygrid-day-events {

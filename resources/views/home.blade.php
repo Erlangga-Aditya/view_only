@@ -39,7 +39,7 @@
                 Kami hadir membantu bisnis lokal berkembang dengan produk berkualitas, layanan profesional, dan harga yang bersahabat untuk mitra UMKM.
             </p>
             <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-                <a href="#" class="bg-[#B11217] hover:bg-black text-white px-8 py-3.5 rounded-full font-bold text-sm transition-colors shadow-lg">Mulai Usaha Anda</a>
+                <a href="{{ route('register') }}" class="bg-[#B11217] hover:bg-black text-white px-8 py-3.5 rounded-full font-bold text-sm transition-colors shadow-lg">Mulai Usaha Anda</a>
                 <a href="{{ route('katalog') }}" class="bg-[#F58F00] hover:bg-orange-600 text-white px-8 py-3.5 rounded-full font-bold text-sm transition-colors shadow-lg">Jelajahi Katalog</a>
             </div>
         </div>

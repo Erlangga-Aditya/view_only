@@ -21,10 +21,10 @@
 
                 <!-- Action Button (Static Capsule) -->
                 <div class="hidden md:flex items-center">
-                    <div class="auth-toggle-container" style="cursor: default; opacity: 0.9;">
-                        <div class="auth-toggle-slider" style="transform: translateX(100%);"></div>
-                        <button type="button" class="auth-toggle-btn" style="cursor: default;">Masuk</button>
-                        <button type="button" class="auth-toggle-btn active" style="cursor: default;">Daftar</button>
+                    <div class="auth-toggle-container">
+                        <div class="auth-toggle-slider {{ request()->routeIs('login') ? 'masuk' : 'daftar' }}"></div>
+                        <a href="{{ route('login') }}" class="auth-toggle-btn {{ request()->routeIs('login') ? 'active' : '' }}">Masuk</a>
+                        <a href="{{ route('register') }}" class="auth-toggle-btn {{ !request()->routeIs('login') ? 'active' : '' }}">Daftar</a>
                     </div>
                 </div>
 
@@ -49,8 +49,8 @@
 
                 <div class="flex flex-col gap-3 pt-3 border-t border-gray-100">
                     <div class="flex gap-2">
-                        <div class="flex-1 bg-brand text-white px-6 py-3 text-center font-bold rounded-xl opacity-50 cursor-default">Masuk</div>
-                        <div class="flex-1 border-2 border-brand text-brand bg-white px-6 py-3 text-center font-bold rounded-xl opacity-50 cursor-default">Daftar</div>
+                        <a href="{{ route('login') }}" class="flex-1 bg-brand text-white px-6 py-3 text-center font-bold rounded-xl hover:bg-brand-dark transition-colors">Masuk</a>
+                        <a href="{{ route('register') }}" class="flex-1 border-2 border-brand text-brand bg-white px-6 py-3 text-center font-bold rounded-xl hover:bg-gray-50 transition-colors">Daftar</a>
                     </div>
                 </div>
             </div>
