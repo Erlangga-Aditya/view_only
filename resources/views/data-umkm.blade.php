@@ -94,11 +94,279 @@
         </div>
 
 
+        <!-- DASHBOARD SUMMARY SECTION -->
+        <div class="flex flex-col md:flex-row gap-5 mb-10">
+            <!-- Card 1: Total UMKM Terdaftar -->
+            <div class="flex-1 md:flex-[0.7] bg-gradient-to-br from-[#800000] to-[#4D0000] rounded-[18px] p-6 shadow-xl flex items-center justify-between text-white relative overflow-hidden">
+                <div class="flex items-center gap-5 relative z-10">
+                    <div class="w-12 h-12 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center border border-white/10">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h2 class="text-xl md:text-2xl font-bold">Total UMKM Terdaftar</h2>
+                        <p class="text-white/70 text-[10px] md:text-xs mt-1 max-w-[300px]">Berperan mendorong ekonomi kerakyatan secara masif di Kabupaten Kediri</p>
+                    </div>
+                </div>
+                
+                <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-xl p-3 px-5 text-center min-w-[140px] relative z-10">
+                    <div class="text-3xl md:text-4xl font-black">10.000</div>
+                    <div class="text-[9px] uppercase font-bold text-white/60 tracking-widest mt-0.5">Unit Usaha</div>
+                </div>
+                
+                <div class="absolute -right-8 -top-8 w-32 h-32 bg-white/5 rounded-full blur-2xl"></div>
+            </div>
+
+            <!-- Card 2: Profil Gender UMKM -->
+            <div class="flex-1 md:flex-[0.3] bg-white rounded-[18px] p-6 shadow-lg border border-gray-100 flex flex-col justify-center">
+                <div class="flex items-center gap-2 mb-4">
+                    <div class="w-9 h-9 bg-[#A4161A]/15 rounded-full flex items-center justify-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-[#A4161A]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="8" cy="15" r="4" />
+                            <line x1="8" y1="19" x2="8" y2="22" />
+                            <line x1="6" y1="21" x2="10" y2="21" />
+                            <circle cx="15" cy="9" r="4" />
+                            <line x1="18" y1="6" x2="21" y2="3" />
+                            <polyline points="17 3 21 3 21 7" />
+                        </svg>
+                    </div>
+                    <h3 class="text-sm font-bold text-gray-800">Profil Gender UMKM</h3>
+                </div>
+
+                <div class="space-y-4">
+                    <!-- Perempuan -->
+                    <div>
+                        <div class="flex justify-between items-center mb-1.5">
+                            <span class="text-[10px] font-bold text-gray-500 uppercase tracking-wide">Perempuan</span>
+                            <span class="text-xs font-black text-gray-900">64%</span>
+                        </div>
+                        <div class="w-full bg-gray-100 rounded-full h-1.5 overflow-hidden">
+                            <div class="bg-[#FF4D8D] h-full rounded-full" style="width: 64%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Laki-laki -->
+                    <div>
+                        <div class="flex justify-between items-center mb-1.5">
+                            <span class="text-[10px] font-bold text-gray-500 uppercase tracking-wide">Laki-laki</span>
+                            <span class="text-xs font-black text-gray-900">36%</span>
+                        </div>
+                        <div class="w-full bg-gray-100 rounded-full h-1.5 overflow-hidden">
+                            <div class="bg-[#3B82F6] h-full rounded-full" style="width: 36%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECOND SUMMARY ROW: 4 Small Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
+            <!-- Estimasi Omset -->
+            <div class="bg-white p-5 rounded-[22px] shadow-sm border border-gray-100 flex flex-col justify-center hover:shadow-md transition-all duration-300 group">
+                <div class="flex items-center gap-3 mb-3">
+                    <div class="w-10 h-10 bg-[#F39200]/10 rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-[#F39200]" viewBox="0 0 20 20" fill="currentColor">
+                            <path d="M4 4a2 2 0 00-2 2v1h16V6a2 2 0 00-2-2H4z" />
+                            <path fill-rule="evenodd" d="M18 9H2v5a2 2 0 002 2h12a2 2 0 002-2V9zM4 13a1 1 0 011-1h1a1 1 0 110 2H5a1 1 0 01-1-1zm5-1a1 1 0 100 2h1a1 1 0 100-2H9z" clip-rule="evenodd" />
+                        </svg>
+                    </div>
+                    <span class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Estimasi Omset</span>
+                </div>
+                <div class="flex items-baseline gap-1">
+                    <span class="text-2xl font-black text-gray-900 tracking-tighter">Rp 4.2</span>
+                    <span class="text-sm font-bold text-[#A4161A]">T</span>
+                </div>
+            </div>
+
+            <!-- Produk Lokal -->
+            <div class="bg-white p-5 rounded-[22px] shadow-sm border border-gray-100 flex flex-col justify-center hover:shadow-md transition-all duration-300 group">
+                <div class="flex items-center gap-3 mb-3">
+                    <div class="w-10 h-10 bg-[#E53E3E]/10 rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-[#E53E3E]" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M10 2a4 4 0 00-4 4v1H5a1 1 0 00-.994.89l-1 9A1 1 0 004 18h12a1 1 0 00.994-1.11l-1-9A1 1 0 0015 7h-1V6a4 4 0 00-4-4zm2 5V6a2 2 0 10-4 0v1h4zm-6 3a1 1 0 112 0 1 1 0 01-2 0zm7-1a1 1 0 100 2 1 1 0 000-2z" clip-rule="evenodd" />
+                        </svg>
+                    </div>
+                    <span class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Produk Lokal</span>
+                </div>
+                <div class="flex items-baseline gap-1">
+                    <span class="text-2xl font-black text-gray-900 tracking-tighter">32.500</span>
+                    <span class="text-sm font-bold text-[#A4161A]">+</span>
+                </div>
+            </div>
+
+            <!-- Pelatihan -->
+            <div class="bg-white p-5 rounded-[22px] shadow-sm border border-gray-100 flex flex-col justify-center hover:shadow-md transition-all duration-300 group">
+                <div class="flex items-center gap-3 mb-3">
+                    <div class="w-10 h-10 bg-[#ECC94B]/10 rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-[#ECC94B]" viewBox="0 0 20 20" fill="currentColor">
+                            <path d="M10.394 2.08a1 1 0 00-.788 0l-7 3a1 1 0 000 1.84L5.25 8.051a.999.999 0 01.356-.257l4-1.714a1 1 0 11.788 1.838L7.667 9.088l1.94.831a1 1 0 00.787 0l7-3a1 1 0 000-1.838l-7-3zM3.31 9.397L5 10.12v4.102a8.969 8.969 0 00-1.05-.174 1 1 0 01-.89-.89l-.13-1.3a1 1 0 01.78-1.07l.6-.14zM7 11.027l1.714.735a1 1 0 01.572.572L10 14.051l.714-1.717a1 1 0 01.572-.572L13 11.027v4.102c-.417.03-.816.09-1.19.175a1 1 0 01-1.072-.78l-.13-1.3a1 1 0 01.89-.89l.5-.12z" />
+                        </svg>
+                    </div>
+                    <span class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Pelatihan</span>
+                </div>
+                <div class="flex items-baseline gap-1">
+                    <span class="text-2xl font-black text-gray-900 tracking-tighter">85</span>
+                    <span class="text-sm font-bold text-[#A4161A] ml-1">Kelas</span>
+                </div>
+            </div>
+
+            <!-- Inklusivitas -->
+            <div class="bg-white p-5 rounded-[22px] shadow-sm border border-gray-100 flex flex-col justify-center hover:shadow-md transition-all duration-300 group">
+                <div class="flex items-center gap-3 mb-3">
+                    <div class="w-10 h-10 bg-[#4299E1]/10 rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-[#4299E1]" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd" />
+                        </svg>
+                    </div>
+                    <span class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Inklusivitas</span>
+                </div>
+                <div class="flex items-baseline gap-1">
+                    <span class="text-2xl font-black text-gray-900 tracking-tighter">105</span>
+                    <span class="text-sm font-bold text-[#A4161A] ml-1">Difabel</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- SEGMENTASI DATA USAHA HEADING -->
+        <div class="mt-16 mb-8">
+            <h2 class="text-2xl md:text-3xl font-bold text-[#A4161A] tracking-tight">Segmentasi Data Usaha</h2>
+        </div>
+
+        <!-- ROW 1: BAR CHART & PIE CHART -->
+        <div class="grid grid-cols-1 lg:grid-cols-5 gap-6 mb-8">
+            <!-- Chart Kelompok Usia (60%) -->
+            <div class="lg:col-span-3 bg-white p-6 rounded-[24px] shadow-sm border border-gray-100 hover:shadow-md transition-all duration-300">
+                <div id="chart-usia"></div>
+            </div>
+
+            <!-- Chart Disabilitas (40%) -->
+            <div class="lg:col-span-2 bg-white p-6 rounded-[24px] shadow-sm border border-gray-100 hover:shadow-md transition-all duration-300">
+                <div id="chart-disabilitas"></div>
+            </div>
+        </div>
+
+        <!-- ROW 2: DONUT, PROGRESS, & HORIZONTAL BAR -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+            <!-- Skala Usaha -->
+            <div class="bg-white p-6 rounded-[24px] shadow-sm border border-gray-100 hover:shadow-md transition-all duration-300">
+                <h3 class="text-center font-bold text-gray-800 mb-4">Skala Usaha UMKM</h3>
+                <div id="chart-skala"></div>
+                
+                <!-- CUSTOM LEGEND -->
+                <div class="mt-4 flex flex-col items-center gap-3">
+                    <div class="flex flex-wrap justify-center gap-x-6 gap-y-2">
+                        <div class="flex items-center gap-2">
+                            <div class="w-8 h-3 bg-[#E9D502] rounded-full"></div>
+                            <span class="text-[11px] font-bold text-gray-600">Mikro (<2M)</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <div class="w-8 h-3 bg-[#F39200] rounded-full"></div>
+                            <span class="text-[11px] font-bold text-gray-600">Kecil (2M - 15M)</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <div class="w-8 h-3 bg-[#A4161A] rounded-full"></div>
+                        <span class="text-[11px] font-bold text-gray-600">Menengah (15M - 50M)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Distribusi Tenaga Kerja -->
+            <div class="bg-white p-6 rounded-[24px] shadow-sm border border-gray-100 hover:shadow-md transition-all duration-300">
+                <h3 class="text-center font-bold text-gray-800 mb-6">Distribusi Tenaga Kerja</h3>
+                <div id="chart-tenaga-kerja"></div>
+            </div>
+
+            <!-- Top 5 Sektor -->
+            <div class="bg-white p-6 rounded-[24px] shadow-sm border border-gray-100 hover:shadow-md transition-all duration-300">
+                <h3 class="text-center font-bold text-gray-800 mb-4">TOP 5 Sektor Usaha</h3>
+                <div id="chart-sektor"></div>
+            </div>
+        </div>
+
+        <!-- SEKTOR LAPANGAN USAHA KBLI -->
+        <div class="mt-12 mb-8 text-center">
+            <h2 class="text-2xl md:text-3xl font-bold text-[#A4161A] tracking-tight mb-8">Sektor Lapangan Usaha KBLI</h2>
+            
+            <div id="kbli-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+                @for ($i = 0; $i < 12; $i++)
+                <div class="kbli-card {{ $i >= 6 ? 'hidden opacity-0' : '' }} bg-white p-5 rounded-[22px] shadow-sm border border-gray-100 flex items-center gap-4 hover:shadow-md transition-all duration-500 group relative overflow-hidden text-left">
+                    <div class="w-14 h-14 bg-gray-50 rounded-2xl flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform duration-300">
+                        <img src="{{ asset('images/gambar sektor usaha.png') }}" class="w-10 h-10 object-contain" alt="Sektor Usaha">
+                    </div>
+                    <div class="flex-1">
+                        <h4 class="text-[13px] font-bold text-gray-800 leading-tight">Perdagangan Besar dan Eceran, Reparasi Mesin & Motor</h4>
+                    </div>
+                    <div class="absolute bottom-3 right-3 bg-[#A4161A] text-white text-[10px] font-bold px-3 py-1 rounded-full shadow-sm">
+                        12.576
+                    </div>
+                </div>
+                @endfor
+            </div>
+
+            <button id="btn-toggle-kbli" class="bg-[#A4161A] text-white px-8 py-3 rounded-full font-bold flex items-center gap-2 mx-auto hover:bg-[#800000] transition-colors shadow-lg active:scale-95 duration-200">
+                <svg id="toggle-icon" xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 transition-transform duration-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                </svg>
+                <span id="toggle-text">Lihat Lebih Banyak</span>
+            </button>
+        </div>
+
+        <!-- ROW: PENDAFTARAN & PERIZINAN -->
+        <div class="grid grid-cols-1 lg:grid-cols-5 gap-6 mt-16 mb-12">
+            <!-- Pendaftaran UMKM (Area Chart) -->
+            <div class="lg:col-span-3 bg-white p-8 rounded-[24px] shadow-sm border border-gray-100">
+                <h3 class="text-xl font-bold text-[#A4161A] mb-8">Pendaftaran UMKM (2025)</h3>
+                <div id="chart-pendaftaran"></div>
+            </div>
+
+            <!-- Status Perizinan Dasar -->
+            <div class="lg:col-span-2 bg-white p-8 rounded-[24px] shadow-sm border border-gray-100 flex flex-col items-center">
+                <h3 class="text-xl font-bold text-[#A4161A] mb-8 text-center">Status Perizinan Dasar</h3>
+                
+                <!-- Ring Chart -->
+                <div id="chart-perizinan-ring" class="mb-8 w-full"></div>
+
+                <!-- Progress Bars -->
+                <div class="w-full space-y-6">
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-xs font-bold text-gray-800 uppercase tracking-wide">NIB</span>
+                            <span class="text-sm font-black text-gray-400">61%</span>
+                        </div>
+                        <div class="w-full bg-gray-100 rounded-full h-2.5 overflow-hidden">
+                            <div class="bg-[#A4161A] h-full rounded-full" style="width: 61%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-xs font-bold text-gray-800 uppercase tracking-wide">PIRT</span>
+                            <span class="text-sm font-black text-gray-400">28%</span>
+                        </div>
+                        <div class="w-full bg-gray-100 rounded-full h-2.5 overflow-hidden">
+                            <div class="bg-[#F39200] h-full rounded-full" style="width: 28%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-xs font-bold text-gray-800 uppercase tracking-wide">Sertifikat Halal</span>
+                            <span class="text-sm font-black text-gray-400">51%</span>
+                        </div>
+                        <div class="w-full bg-gray-100 rounded-full h-2.5 overflow-hidden">
+                            <div class="bg-[#E9D502] h-full rounded-full" style="width: 51%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
     </div>
 </div>
 @endsection
 
 @push('scripts')
+<script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
 <script>
     document.addEventListener('DOMContentLoaded', function() {
         const paths = document.querySelectorAll('.map-path');
@@ -138,6 +406,330 @@
                 tooltip.style.opacity = '0';
             });
         });
+
+        // --- APEXCHARTS IMPLEMENTATION ---
+        const chartColors = {
+            maroon: '#A4161A',
+            orange: '#F39200',
+            yellow: '#E9D502',
+            grey: '#D1D5DB',
+            darkGrey: '#4B5563'
+        };
+
+        // 1. BAR CHART: KELOMPOK USIA
+        var optionsUsia = {
+            series: [{
+                name: 'Jumlah UMKM',
+                data: [3000, 5500, 4000, 1000]
+            }],
+            chart: {
+                type: 'bar',
+                height: 350,
+                fontFamily: 'Inter, sans-serif',
+                toolbar: { show: false },
+                animations: { enabled: true, easing: 'easeinout', speed: 800 }
+            },
+            plotOptions: {
+                bar: {
+                    borderRadius: 8,
+                    columnWidth: '50%',
+                    distributed: true,
+                }
+            },
+            colors: [chartColors.orange],
+            xaxis: {
+                categories: ['Gen Z (14-29)', 'Millennials (30-45)', 'Gen X (46-61)', 'Boomers (>61)'],
+                axisBorder: { show: false },
+                axisTicks: { show: false }
+            },
+            yaxis: {
+                labels: {
+                    style: { colors: '#94a3b8' },
+                    formatter: (val) => val.toLocaleString()
+                }
+            },
+            grid: { borderColor: '#f1f5f9' },
+            legend: { show: false },
+            tooltip: {
+                theme: 'dark',
+                y: { formatter: (val) => val.toLocaleString() + " Pelaku Usaha" }
+            },
+            states: {
+                hover: { filter: { type: 'darken', value: 0.1 } },
+                active: { filter: { type: 'darken', value: 0.2 } }
+            }
+        };
+        new ApexCharts(document.querySelector("#chart-usia"), optionsUsia).render();
+
+        // 2. PIE CHART: DISABILITAS
+        var optionsDisabilitas = {
+            series: [1500, 8500],
+            labels: ['Disabilitas', 'Non Disabilitas'],
+            chart: {
+                type: 'pie',
+                height: 380,
+                fontFamily: 'Inter, sans-serif',
+            },
+            colors: [chartColors.orange, chartColors.maroon],
+            legend: { position: 'bottom', offsetY: 0 },
+            stroke: { show: false },
+            tooltip: { theme: 'dark' },
+            dataLabels: {
+                enabled: true,
+                formatter: function (val, opts) {
+                    return opts.w.config.series[opts.seriesIndex].toLocaleString()
+                },
+            },
+            states: {
+                hover: { filter: { type: 'darken', value: 0.1 } },
+                active: { filter: { type: 'darken', value: 0.2 } }
+            }
+        };
+        new ApexCharts(document.querySelector("#chart-disabilitas"), optionsDisabilitas).render();
+
+        // 3. DONUT CHART: SKALA USAHA
+        var optionsSkala = {
+            series: [55, 25, 20],
+            labels: ['Mikro (<2M)', 'Kecil (2M - 15M)', 'Menengah (15M - 50M)'],
+            chart: {
+                type: 'donut',
+                height: 320,
+                fontFamily: 'Inter, sans-serif',
+            },
+            colors: [chartColors.yellow, chartColors.orange, chartColors.maroon],
+            plotOptions: {
+                pie: {
+                    donut: { 
+                        size: '70%',
+                        labels: {
+                            show: true,
+                            total: {
+                                show: true,
+                                label: 'Total UMKM',
+                                formatter: () => '100%'
+                            }
+                        }
+                    }
+                }
+            },
+            legend: { show: false },
+            stroke: { show: false },
+            tooltip: { theme: 'dark' },
+            states: {
+                hover: { filter: { type: 'darken', value: 0.1 } },
+                active: { filter: { type: 'darken', value: 0.2 } }
+            }
+        };
+        new ApexCharts(document.querySelector("#chart-skala"), optionsSkala).render();
+
+        // 4. HORIZONTAL BARS: TENAGA KERJA
+        var optionsTenaga = {
+            series: [{
+                name: 'Jiwa',
+                data: [11500, 8570, 5400]
+            }],
+            chart: {
+                type: 'bar',
+                height: 300,
+                toolbar: { show: false },
+                fontFamily: 'Inter, sans-serif',
+            },
+            plotOptions: {
+                bar: {
+                    horizontal: true,
+                    borderRadius: 6,
+                    barHeight: '45%',
+                    distributed: true,
+                    dataLabels: { position: 'top' }
+                }
+            },
+            colors: [chartColors.yellow, chartColors.orange, chartColors.maroon],
+            dataLabels: {
+                enabled: true,
+                textAnchor: 'start',
+                style: { colors: ['#4b5563'] },
+                formatter: (val) => val.toLocaleString() + " jiwa",
+                offsetX: 10
+            },
+            xaxis: {
+                categories: ['Usaha Mikro', 'Usaha Kecil', 'Usaha Menengah'],
+                labels: { show: false },
+                axisBorder: { show: false },
+                axisTicks: { show: false }
+            },
+            yaxis: {
+                labels: {
+                    style: { fontWeight: 600 }
+                }
+            },
+            grid: { show: false },
+            legend: { show: false },
+            tooltip: { theme: 'dark' },
+            states: {
+                hover: { filter: { type: 'darken', value: 0.1 } },
+                active: { filter: { type: 'darken', value: 0.2 } }
+            }
+        };
+        new ApexCharts(document.querySelector("#chart-tenaga-kerja"), optionsTenaga).render();
+
+        // 5. TOP SEKTOR USAHA
+        var optionsSektor = {
+            series: [{
+                name: 'Persentase',
+                data: [45, 30, 48, 40, 10]
+            }],
+            chart: {
+                type: 'bar',
+                height: 320,
+                toolbar: { show: false },
+                fontFamily: 'Inter, sans-serif',
+            },
+            plotOptions: {
+                bar: {
+                    horizontal: true,
+                    borderRadius: 5,
+                    barHeight: '60%',
+                    distributed: true
+                }
+            },
+            colors: [chartColors.orange],
+            xaxis: {
+                categories: ['Makanan', 'Fashion', 'Kerajinan', 'Kriya', 'Jasa'],
+                labels: { show: true },
+            },
+            grid: { borderColor: '#f1f5f9', strokeDashArray: 4 },
+            legend: { show: false },
+            tooltip: {
+                theme: 'dark',
+                y: { formatter: (val) => val + "%" }
+            },
+            states: {
+                hover: { filter: { type: 'darken', value: 0.1 } },
+                active: { filter: { type: 'darken', value: 0.2 } }
+            }
+        };
+        new ApexCharts(document.querySelector("#chart-sektor"), optionsSektor).render();
+
+        // 6. PENDAFTARAN UMKM (AREA CHART)
+        var optionsPendaftaran = {
+            series: [{
+                name: 'Pendaftaran',
+                data: [3000, 3050, 4000, 5000, 4050, 7000, 9000, 7000, 5000, 4050, 6000, 9000]
+            }],
+            chart: {
+                type: 'area',
+                height: 350,
+                toolbar: { show: false },
+                zoom: { enabled: false },
+                fontFamily: 'Inter, sans-serif'
+            },
+            dataLabels: { enabled: false },
+            stroke: { curve: 'smooth', width: 3, colors: [chartColors.orange] },
+            fill: {
+                type: 'gradient',
+                gradient: {
+                    shadeIntensity: 1,
+                    opacityFrom: 0.6,
+                    opacityTo: 0.1,
+                    colorStops: [
+                        { offset: 0, color: chartColors.orange, opacity: 0.4 },
+                        { offset: 100, color: chartColors.orange, opacity: 0.1 }
+                    ]
+                }
+            },
+            markers: {
+                size: 5,
+                colors: [chartColors.orange],
+                strokeColors: '#fff',
+                strokeWidth: 2,
+                hover: { size: 7 }
+            },
+            xaxis: {
+                categories: ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'],
+                axisBorder: { show: false },
+                axisTicks: { show: false }
+            },
+            yaxis: {
+                labels: { formatter: (val) => val.toLocaleString() }
+            },
+            grid: { borderColor: '#f1f5f9' },
+            tooltip: { theme: 'dark' },
+            states: {
+                hover: { filter: { type: 'darken', value: 0.1 } },
+                active: { filter: { type: 'darken', value: 0.2 } }
+            }
+        };
+        new ApexCharts(document.querySelector("#chart-pendaftaran"), optionsPendaftaran).render();
+
+        // 7. STATUS PERIZINAN (RING CHART)
+        var optionsPerizinanRing = {
+            series: [61, 28, 51],
+            chart: {
+                type: 'donut',
+                height: 280,
+            },
+            colors: [chartColors.maroon, chartColors.orange, chartColors.yellow],
+            labels: ['NIB', 'PIRT', 'Halal'],
+            plotOptions: {
+                pie: {
+                    donut: { 
+                        size: '75%',
+                        labels: {
+                            show: true,
+                            name: { show: false },
+                            value: {
+                                show: true,
+                                fontSize: '24px',
+                                fontWeight: 900,
+                                color: chartColors.maroon,
+                                formatter: (val) => val + '%'
+                            }
+                        }
+                    }
+                }
+            },
+            legend: { show: false },
+            stroke: { show: false },
+            tooltip: { theme: 'dark' },
+            states: {
+                hover: { filter: { type: 'darken', value: 0.1 } },
+                active: { filter: { type: 'darken', value: 0.2 } }
+            }
+        };
+        new ApexCharts(document.querySelector("#chart-perizinan-ring"), optionsPerizinanRing).render();
+
+        // --- KBLI TOGGLE LOGIC ---
+        const btnToggle = document.getElementById('btn-toggle-kbli');
+        const kbliCards = document.querySelectorAll('.kbli-card');
+        const toggleText = document.getElementById('toggle-text');
+        const toggleIcon = document.getElementById('toggle-icon');
+
+        if (btnToggle) {
+            btnToggle.addEventListener('click', function() {
+                const isExpanding = toggleText.textContent === 'Lihat Lebih Banyak';
+                
+                kbliCards.forEach((card, index) => {
+                    if (index >= 6) {
+                        if (isExpanding) {
+                            card.classList.remove('hidden');
+                            setTimeout(() => card.classList.remove('opacity-0'), 10);
+                        } else {
+                            card.classList.add('opacity-0');
+                            setTimeout(() => card.classList.add('hidden'), 500);
+                        }
+                    }
+                });
+
+                if (isExpanding) {
+                    toggleText.textContent = 'Lihat Lebih Sedikit';
+                    toggleIcon.style.transform = 'rotate(180deg)';
+                } else {
+                    toggleText.textContent = 'Lihat Lebih Banyak';
+                    toggleIcon.style.transform = 'rotate(0deg)';
+                    document.getElementById('kbli-grid').scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        }
     });
 </script>
 @endpush
